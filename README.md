@@ -64,10 +64,26 @@ This project is ready for GitHub-based Netlify deployment.
 
 1. Push this folder as its own GitHub repo root on branch `main`
 2. In Netlify, create a new project from Git and connect this GitHub repo
-3. Let Netlify auto-detect Next.js
-4. Do not pin a Netlify Next.js plugin version unless you are debugging a platform issue
-5. Do not add Cloudinary environment variables for v1
-6. Deploy first on the generated `*.netlify.app` domain
+3. Let Netlify auto-detect Next.js and use the repo-root `netlify.toml`
+4. Keep Base directory empty
+5. Keep Build command aligned with the repo config: `npm run build`
+6. Keep Publish directory aligned with the repo config: `.next`
+7. Remove any manually pinned `@netlify/plugin-nextjs` entry from the Netlify UI if one was added earlier
+8. Do not add Cloudinary environment variables for v1
+9. Deploy first on the generated `*.netlify.app` domain
+
+### Repo-Owned Netlify Config
+
+The repository includes a root `netlify.toml` so Netlify does not fall back to an incorrect publish directory.
+
+```toml
+[build]
+command = "npm run build"
+publish = ".next"
+
+[build.environment]
+NODE_VERSION = "20"
+```
 
 ### Why No Secrets Are Needed
 
@@ -80,6 +96,7 @@ The live site reads image data from `public/images-cache.json`, and the actual p
 - Chapter images load from `/api/images/[category]`
 - Download works from `/api/download`
 - Cinematic slideshow changes images without black flashes
+- Netlify build logs show publish `.next`, not the repo root
 
 ### DuckDNS Note
 
