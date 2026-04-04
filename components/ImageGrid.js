@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { downloadAllTabsAsZip, downloadImagesAsZip } from '../lib/downloadZip';
 
 function handleSingleDownload(url, name) {
@@ -24,6 +24,7 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
   const [selected, setSelected] = useState(new Set());
   const [previewIndex, setPreviewIndex] = useState(null);
   const [progress, setProgress] = useState(null);
+  const touchStartRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     setSelected(new Set());
@@ -144,6 +145,27 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
 
       return (current + 1) % images.length;
     });
+  };
+
+  const handlePreviewTouchStart = (event) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handlePreviewTouchEnd = (event) => {
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartRef.current.x;
+    const deltaY = touch.clientY - touchStartRef.current.y;
+
+    if (Math.abs(deltaX) < 36 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      showNext();
+    } else {
+      showPrevious();
+    }
   };
 
   if (!images.length) {
@@ -315,7 +337,12 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
             Previous
           </button>
 
-          <div className="lightboxPaper" onClick={(event) => event.stopPropagation()}>
+          <div
+            className="lightboxPaper"
+            onClick={(event) => event.stopPropagation()}
+            onTouchStart={handlePreviewTouchStart}
+            onTouchEnd={handlePreviewTouchEnd}
+          >
             <div className="lightboxFrame">
               <img
                 src={preview.url.replace('/upload/', '/upload/w_1600,q_auto,f_auto/')}
@@ -802,8 +829,11 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
 
           .photoCard {
             margin: 0;
-            padding: 6px;
-            border-radius: 16px;
+            padding: 0;
+            border-radius: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
             break-inside: auto;
           }
 
@@ -828,19 +858,20 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
           }
 
           .imageFrame {
-            padding: 6px;
-            border-radius: 12px;
+            padding: 0;
+            border-radius: 10px;
             aspect-ratio: 1 / 1.12;
+            background: transparent;
+            box-shadow: none;
           }
 
           .imageFrame::before {
-            inset: 4px;
-            border-radius: 8px;
+            display: none;
           }
 
           .photoImage {
             height: 100%;
-            border-radius: 8px;
+            border-radius: 10px;
             object-fit: cover;
             object-position: center;
           }
@@ -851,28 +882,7 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
           }
 
           .flowerCorner {
-            width: 18px;
-            height: 18px;
-          }
-
-          .flowerCornerTopLeft {
-            top: -4px;
-            left: -4px;
-          }
-
-          .flowerCornerTopRight {
-            top: -4px;
-            right: -4px;
-          }
-
-          .flowerCornerBottomLeft {
-            bottom: -4px;
-            left: -4px;
-          }
-
-          .flowerCornerBottomRight {
-            bottom: -4px;
-            right: -4px;
+            display: none;
           }
 
           .buttonRow {
@@ -895,6 +905,7 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
           .lightboxPaper {
             padding: 12px;
             border-radius: 22px;
+            touch-action: pan-y;
           }
 
           .lightboxBar {

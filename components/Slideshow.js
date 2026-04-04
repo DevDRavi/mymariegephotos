@@ -12,6 +12,7 @@ export default function Slideshow({ images, title }) {
   const [playing, setPlaying] = useState(true);
   const timerRef = useRef(null);
   const transitionTokenRef = useRef(0);
+  const touchStartRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     setCurrent(0);
@@ -129,6 +130,27 @@ export default function Slideshow({ images, title }) {
     setCurrent((value) => (value + 1) % images.length);
   };
 
+  const handleTouchStart = (event) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event) => {
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartRef.current.x;
+    const deltaY = touch.clientY - touchStartRef.current.y;
+
+    if (Math.abs(deltaX) < 36 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      next();
+    } else {
+      previous();
+    }
+  };
+
   return (
     <div className="slideshow">
       <div className="header">
@@ -140,7 +162,7 @@ export default function Slideshow({ images, title }) {
       </div>
 
       <div className="stage">
-        <div className="imageShell">
+        <div className="imageShell" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           <img
             src={getSlideSrc(image)}
             alt={`${title || 'Wedding album'} photo ${visibleIndex + 1}`}
@@ -378,8 +400,17 @@ export default function Slideshow({ images, title }) {
             border-radius: 24px;
           }
 
+          .imageShell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52vh;
+          }
+
           .image {
-            height: 52vh;
+            height: min(52vh, 460px);
+            object-fit: contain;
+            background: #120b07;
           }
 
           .floatingMeta {
@@ -389,11 +420,19 @@ export default function Slideshow({ images, title }) {
           }
 
           .controls {
-            inset: auto 18px 32px;
+            position: static;
+            margin-top: 12px;
+            inset: auto;
           }
 
           .controlButton {
             flex: 1 1 110px;
+          }
+
+          .progress {
+            position: static;
+            margin-top: 12px;
+            inset: auto;
           }
 
           .thumbButton {
@@ -402,6 +441,29 @@ export default function Slideshow({ images, title }) {
 
           .thumbImage {
             height: 88px;
+          }
+        }
+
+        @media (max-width: 520px) {
+          .imageShell {
+            min-height: 48vh;
+          }
+
+          .image {
+            height: min(48vh, 400px);
+          }
+
+          .floatingMeta {
+            inset: 18px 18px auto;
+          }
+
+          .controls {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .controlButton:last-child {
+            grid-column: 1 / -1;
           }
         }
       `}</style>
