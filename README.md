@@ -34,7 +34,7 @@ Production uses the checked-in `public/images-cache.json` file as the source of 
 - `/api/images/[category]` reads the same cache and returns chapter images
 - `/api/download` proxies a Cloudinary image URL to trigger browser download
 
-This means the first Vercel launch does not require Cloudinary secrets.
+This means the first hosted launch does not require Cloudinary secrets.
 
 ## Refreshing the Cache
 
@@ -56,19 +56,57 @@ For local cache refresh only:
 
 Use `.env.example` as the template. Do not commit `.env.local`.
 
-## Deploying to Vercel
+## Deploying to Netlify
 
-This project is set up for GitHub-based Vercel deployment.
+This project is ready for GitHub-based Netlify deployment.
 
 ### First Launch
 
 1. Push this folder as its own GitHub repo root on branch `main`
-2. Import the repo into Vercel
-3. Let Vercel auto-detect Next.js
-4. Keep the default build command: `next build`
-5. Keep the default output detection
-6. Do not add Cloudinary environment variables for v1
-7. Deploy to the generated `*.vercel.app` domain first
+2. In Netlify, create a new project from Git and connect this GitHub repo
+3. Let Netlify auto-detect Next.js
+4. Do not pin a Netlify Next.js plugin version unless you are debugging a platform issue
+5. Do not add Cloudinary environment variables for v1
+6. Deploy first on the generated `*.netlify.app` domain
+
+### Why No Secrets Are Needed
+
+The live site reads image data from `public/images-cache.json`, and the actual photos are already public Cloudinary URLs. Secrets are only needed if you want to rebuild the cache automatically in CI or at deploy time later.
+
+### Post-Deploy Checks
+
+- Home page loads correctly
+- Tabs load from `/api/tabs`
+- Chapter images load from `/api/images/[category]`
+- Download works from `/api/download`
+- Cinematic slideshow changes images without black flashes
+
+### DuckDNS Note
+
+DuckDNS is primarily a dynamic DNS service that points a DuckDNS hostname to an IP address. Its official API supports updating A/AAAA/TXT data for your DuckDNS hostname.
+
+Netlify custom domains with external DNS normally require:
+
+- a CNAME record for subdomains
+- an ALIAS/ANAME/flattened CNAME, or fallback A record, for an apex domain
+
+Because of that, a free DuckDNS hostname is usually not a good production-domain fit for a Netlify site. The safe launch path is:
+
+1. deploy on the default `*.netlify.app` domain
+2. later connect a normal registered domain if you want a custom URL
+
+## Alternative: Deploying to Vercel
+
+This project also works with GitHub-based Vercel deployment.
+
+### First Launch
+
+1. Import the repo into Vercel
+2. Let Vercel auto-detect Next.js
+3. Keep the default build command: `next build`
+4. Keep the default output detection
+5. Do not add Cloudinary environment variables for v1
+6. Deploy to the generated `*.vercel.app` domain first
 
 ### Why No Secrets Are Needed
 
@@ -86,4 +124,4 @@ The live site reads image data from `public/images-cache.json`, and the actual p
 
 - Never commit `.env.local`
 - Rotate the current Cloudinary credentials before any future workflow that might expose them
-- If later switching to refresh-on-deploy, add secrets through Vercel project environment variables
+- If later switching to refresh-on-deploy, add secrets through your hosting provider's environment variable settings
