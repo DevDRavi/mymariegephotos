@@ -85,6 +85,17 @@ publish = ".next"
 NODE_VERSION = "20"
 ```
 
+### Automatic Updates From GitHub
+
+If this Netlify site is connected to this GitHub repository and `main` is set as the production branch, every successful push to `main` will automatically rebuild the site and update the same live `*.netlify.app` URL.
+
+The site will not update automatically only if:
+
+- the Netlify build fails
+- the deploy is canceled or stopped
+- the Netlify project is pointed at a different production branch
+- Git-based deployment has been disconnected in Netlify
+
 ### Why No Secrets Are Needed
 
 The live site reads image data from `public/images-cache.json`, and the actual photos are already public Cloudinary URLs. Secrets are only needed if you want to rebuild the cache automatically in CI or at deploy time later.

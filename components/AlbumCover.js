@@ -383,8 +383,9 @@ export default function AlbumCover({ chapterCount = 0, photoCount = 0, onEnter }
 
         @media (max-width: 980px) {
           .spread {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
+            align-items: start;
           }
 
           .page {
@@ -393,33 +394,114 @@ export default function AlbumCover({ chapterCount = 0, photoCount = 0, onEnter }
 
           .centerPage {
             order: -1;
+            grid-column: 1 / -1;
+            min-height: min(68vh, 620px);
+            padding: 28px 24px;
           }
 
           .portraitPage {
-            min-height: 420px;
+            min-height: 320px;
+          }
+
+          .portraitCard {
+            padding: 18px;
+            gap: 12px;
+          }
+
+          .portraitFrame {
+            padding: 10px;
+          }
+
+          .portraitImage {
+            object-position: center top;
           }
         }
 
         @media (max-width: 640px) {
           .cover {
-            padding: 14px 12px 18px;
+            justify-content: flex-start;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 10px 10px 16px;
           }
 
           .spread {
-            padding: 12px;
-            border-radius: 24px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 10px;
+            border-radius: 20px;
           }
 
-          .portraitCard,
           .centerPage {
-            padding: 20px;
+            min-height: min(74vh, 560px);
+            padding: 18px 16px;
+            border-radius: 20px;
+          }
+
+          .centerContent {
+            justify-content: flex-end;
+            gap: 14px;
+          }
+
+          .title {
+            font-size: clamp(2.45rem, 13vw, 3.6rem);
+          }
+
+          .lead,
+          .hint {
+            font-size: 0.92rem;
+            line-height: 1.55;
+          }
+
+          .hint {
+            display: none;
           }
 
           .stats {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+          }
+
+          .statCard {
+            padding: 12px;
+            border-radius: 14px;
+          }
+
+          .statValue {
+            font-size: 1.7rem;
+          }
+
+          .enterButton {
+            width: 100%;
+            min-height: 48px;
+          }
+
+          .portraitPage {
+            min-height: 248px;
+            border-radius: 20px;
+          }
+
+          .portraitCard {
+            padding: 14px;
+            gap: 10px;
+          }
+
+          .portraitLabel {
+            font-size: 0.66rem;
+            letter-spacing: 0.16em;
+          }
+
+          .portraitFrame {
+            padding: 8px;
+            border-radius: 18px;
+          }
+
+          .portraitName {
+            font-size: clamp(1.4rem, 7vw, 2rem);
           }
 
           .footer {
+            margin-top: 12px;
             gap: 10px;
             font-size: 0.72rem;
             text-align: center;

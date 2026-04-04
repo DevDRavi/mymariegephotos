@@ -787,26 +787,98 @@ export default function ImageGrid({ images, tabLabel, allTabs }) {
             border-radius: 20px;
           }
 
+          .toolsCopy h3 {
+            font-size: 1.6rem;
+          }
+
           .photoGrid {
-            columns: 1;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            columns: auto;
             column-gap: 0;
+            margin-top: 14px;
           }
 
           .photoCard {
-            margin-bottom: 14px;
+            margin: 0;
+            padding: 6px;
+            border-radius: 16px;
+            break-inside: auto;
           }
 
           .photoPick {
-            top: 22px;
-            left: 22px;
+            top: 10px;
+            left: 10px;
+            width: 20px;
+            height: 20px;
+            padding: 0;
+            border-radius: 999px;
+            justify-content: center;
+            background: rgba(16, 10, 7, 0.78);
           }
 
-          .photoOverlay {
-            opacity: 1;
+          .photoPick span {
+            display: none;
+          }
+
+          .photoPick input {
+            width: 12px;
+            height: 12px;
+          }
+
+          .imageFrame {
+            padding: 6px;
+            border-radius: 12px;
+            aspect-ratio: 1 / 1.12;
+          }
+
+          .imageFrame::before {
+            inset: 4px;
+            border-radius: 8px;
+          }
+
+          .photoImage {
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            object-position: center;
+          }
+
+          .photoOverlay,
+          .photoMeta {
+            display: none;
+          }
+
+          .flowerCorner {
+            width: 18px;
+            height: 18px;
+          }
+
+          .flowerCornerTopLeft {
+            top: -4px;
+            left: -4px;
+          }
+
+          .flowerCornerTopRight {
+            top: -4px;
+            right: -4px;
+          }
+
+          .flowerCornerBottomLeft {
+            bottom: -4px;
+            left: -4px;
+          }
+
+          .flowerCornerBottomRight {
+            bottom: -4px;
+            right: -4px;
           }
 
           .buttonRow {
             width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
           }
 
           .actionButton,

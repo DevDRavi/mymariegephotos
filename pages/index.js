@@ -812,7 +812,7 @@ export default function Home() {
             .tabText {
               font-size: 0.96rem;
               font-weight: 500;
-              white-space: nowrap;
+              line-height: 1.3;
             }
 
             .tabCount {
@@ -997,11 +997,11 @@ export default function Home() {
               }
 
               .heroImage {
-                min-height: 260px;
+                min-height: 240px;
               }
 
               .heroOverlayContent {
-                padding: 24px;
+                padding: 18px;
               }
 
               .heroTopRow {
@@ -1009,30 +1009,163 @@ export default function Home() {
               }
 
               .heroTextPanel {
-                padding: 20px;
+                width: 100%;
+                gap: 14px;
+                padding: 16px;
+                border-radius: 22px;
               }
 
-              .statGrid,
+              .heroTitle {
+                font-size: clamp(2.5rem, 12vw, 3.8rem);
+              }
+
+              .heroLead,
+              .boardLead,
+              .sectionIntro p,
+              .controlText {
+                font-size: 0.92rem;
+                line-height: 1.6;
+              }
+
+              .statGrid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+              }
+
+              .statCard,
+              .metaCard {
+                padding: 12px 14px;
+              }
+
+              .statValue,
+              .metaValue {
+                font-size: 1.5rem;
+              }
+
+              .chapterStrip,
+              .albumBoard {
+                gap: 18px;
+              }
+
+              .tabRail {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+              }
+
+              .tabButton {
+                min-width: 0;
+                width: 100%;
+                gap: 8px;
+                padding: 12px 14px;
+                border-radius: 18px;
+              }
+
+              .tabText {
+                font-size: 0.88rem;
+              }
+
+              .tabCount {
+                min-width: 30px;
+                height: 30px;
+                font-size: 0.82rem;
+              }
+
+              .boardCopy h2 {
+                font-size: clamp(2.2rem, 10vw, 3.2rem);
+              }
+
               .boardMeta {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
               }
 
               .controlRail {
+                align-items: stretch;
                 padding: 16px;
+              }
+
+              .controlField {
+                min-width: 0;
+                width: 100%;
               }
 
               .viewSwitch {
                 width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 justify-content: stretch;
               }
 
               .switchButton {
-                flex: 1;
+                width: 100%;
               }
 
               .footer {
                 gap: 10px;
                 font-size: 0.78rem;
+              }
+            }
+
+            @media (max-width: 520px) {
+              .hero {
+                padding: 14px;
+                border-radius: 20px;
+              }
+
+              .heroMediaFrame {
+                min-height: auto;
+                padding: 12px;
+                border-radius: 20px;
+              }
+
+              .heroMediaFrame::before {
+                inset: 7px;
+                border-radius: 16px;
+              }
+
+              .heroImage {
+                min-height: 220px;
+                border-radius: 16px;
+              }
+
+              .heroImageShade {
+                inset: 12px;
+                border-radius: 16px;
+              }
+
+              .heroOverlayContent {
+                padding: 16px;
+              }
+
+              .heroCaptionLabel {
+                font-size: 0.66rem;
+                letter-spacing: 0.16em;
+              }
+
+              .heroActions {
+                display: grid;
+                grid-template-columns: 1fr;
+              }
+
+              .primaryButton,
+              .secondaryButton {
+                width: 100%;
+              }
+
+              .heroNote {
+                display: none;
+              }
+
+              .tabRail {
+                gap: 8px;
+              }
+
+              .tabButton {
+                padding: 11px 12px;
+              }
+
+              .boardMeta {
+                grid-template-columns: 1fr;
               }
             }
           `}</style>
